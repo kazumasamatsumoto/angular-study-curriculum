@@ -1,0 +1,26 @@
+<article class="card" [style.background]="bg()">
+  <header class="card__head">
+    <span class="card__no">No.{{ paddedId() }}</span>
+    <button
+      type="button"
+      class="card__star"
+      [class.card__star--on]="favorite()"
+      [attr.aria-pressed]="favorite()"
+      [attr.aria-label]="favorite() ? 'お気に入り解除' : 'お気に入り追加'"
+      (click)="onToggle($event)"
+    >
+      ★
+    </button>
+  </header>
+
+  <img class="card__img" [src]="imageUrl()" [alt]="pokemon().nameJa" loading="lazy" width="140" height="140" />
+
+  <h2 class="card__name">{{ pokemon().nameJa }}</h2>
+  <p class="card__sub">{{ pokemon().nameEn }}</p>
+
+  <div class="card__types">
+    @for (t of pokemon().types; track t) {
+      <app-type-badge [type]="t" />
+    }
+  </div>
+</article>

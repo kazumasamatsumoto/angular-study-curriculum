@@ -1,0 +1,7 @@
+<div class="stat">
+  <span class="stat__label">{{ label() }}</span>
+  <span class="stat__value">{{ value() }}</span>
+  <div class="stat__track">
+    <div class="stat__fill" [style.width.%]="percent()" [style.background-color]="color()"></div>
+  </div>
+</div>

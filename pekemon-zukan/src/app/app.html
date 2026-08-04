@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header__inner">
+    <a routerLink="/" class="header__brand">
+      <span class="header__ball" aria-hidden="true"></span>
+      <span class="header__title">ポケモン図鑑</span>
+      <span class="header__range">No.001–151</span>
+    </a>
+    @if (favCount$ | async; as count) {
+      <span class="header__fav" title="お気に入り">★ {{ count }}</span>
+    }
+  </div>
+</header>
+
+<main class="main">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p>データ・画像: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a></p>
+  <p>ポケモンのデータおよび画像の権利は 任天堂・クリーチャーズ・ゲームフリーク に帰属します。</p>
+</footer>

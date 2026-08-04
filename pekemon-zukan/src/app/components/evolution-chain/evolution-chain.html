@@ -1,0 +1,20 @@
+<div class="chain">
+  <button
+    type="button"
+    class="chain__node"
+    [class.chain__node--current]="node().id === currentId()"
+    (click)="select.emit(node().id)"
+  >
+    <img [src]="imageUrl()" [alt]="node().name" loading="lazy" width="72" height="72" />
+    <span>{{ node().name }}</span>
+  </button>
+
+  @if (node().evolvesTo.length > 0) {
+    <span class="chain__arrow" aria-hidden="true">▶</span>
+    <div class="chain__children">
+      @for (child of node().evolvesTo; track child.id) {
+        <app-evolution-chain [node]="child" [currentId]="currentId()" (select)="select.emit($event)" />
+      }
+    </div>
+  }
+</div>

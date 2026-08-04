@@ -1,0 +1,96 @@
+<a routerLink="/" class="back">← 図鑑にもどる</a>
+
+@if (state$ | async; as s) {
+  @switch (s.status) {
+    @case ('loading') {
+      <div class="loading" aria-label="読み込み中">
+        <div class="loading__ball"></div>
+      </div>
+    }
+    @case ('error') {
+      <div class="error">
+        <p>このポケモンは見つかりませんでした。</p>
+        <a routerLink="/">図鑑にもどる</a>
+      </div>
+    }
+    @case ('ready') {
+      @if (s.pokemon; as p) {
+        <nav class="siblings">
+          @if (p.id > 1) {
+            <a [routerLink]="['/pokemon', p.id - 1]">← No.{{ padded(p.id - 1) }}</a>
+          } @else { <span></span> }
+          @if (p.id < maxId) {
+            <a [routerLink]="['/pokemon', p.id + 1]">No.{{ padded(p.id + 1) }} →</a>
+          } @else { <span></span> }
+        </nav>
+
+        <section class="hero" [style.background]="heroBg(p.types)">
+          <img class="hero__img" [src]="imageUrl(p.id)" [alt]="p.nameJa" width="260" height="260" />
+          <div class="hero__info">
+            <p class="hero__no">No.{{ padded(p.id) }}</p>
+            <h1 class="hero__name">
+              {{ p.nameJa }}
+              @if (favorites$ | async; as favs) {
+                <button
+                  type="button"
+                  class="hero__star"
+                  [class.hero__star--on]="favs.has(p.id)"
+                  [attr.aria-pressed]="favs.has(p.id)"
+                  (click)="toggleFavorite(p.id)"
+                >★</button>
+              }
+            </h1>
+            <p class="hero__sub">
+              {{ p.nameEn }}
+              @if (species$ | async; as sp) {
+                <span class="hero__genus">/ {{ sp.genus }}</span>
+              }
+            </p>
+            <div class="hero__types">
+              @for (t of p.types; track t) {
+                <app-type-badge [type]="t" size="md" />
+              }
+            </div>
+            <dl class="hero__physical">
+              <div><dt>たかさ</dt><dd>{{ p.heightM | number: '1.1-1' }} m</dd></div>
+              <div><dt>おもさ</dt><dd>{{ p.weightKg | number: '1.1-1' }} kg</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        @if (species$ | async; as sp) {
+          @if (sp.flavor) {
+            <section class="panel">
+              <h2>ずかんの説明</h2>
+              <p class="flavor">{{ sp.flavor }}</p>
+            </section>
+          }
+        }
+
+        <section class="panel">
+          <h2>のうりょく</h2>
+          <div class="stats">
+            <app-stat-bar label="HP" [value]="p.stats.hp" />
+            <app-stat-bar label="こうげき" [value]="p.stats.attack" />
+            <app-stat-bar label="ぼうぎょ" [value]="p.stats.defense" />
+            <app-stat-bar label="とくこう" [value]="p.stats.spAttack" />
+            <app-stat-bar label="とくぼう" [value]="p.stats.spDefense" />
+            <app-stat-bar label="すばやさ" [value]="p.stats.speed" />
+          </div>
+          <p class="stats__total">合計 <strong>{{ totalStats(p) }}</strong></p>
+        </section>
+
+        <section class="panel">
+          <h2>しんか</h2>
+          @if (evolution$ | async; as tree) {
+            <div class="evolution">
+              <app-evolution-chain [node]="tree" [currentId]="p.id" (select)="goTo($event)" />
+            </div>
+          } @else {
+            <p class="muted">読み込み中…</p>
+          }
+        </section>
+      }
+    }
+  }
+}

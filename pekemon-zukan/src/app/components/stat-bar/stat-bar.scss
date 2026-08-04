@@ -1,0 +1,31 @@
+.stat {
+  display: grid;
+  grid-template-columns: 5.5em 2.5em 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+
+  &__label {
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  &__value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  &__track {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--track);
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+}

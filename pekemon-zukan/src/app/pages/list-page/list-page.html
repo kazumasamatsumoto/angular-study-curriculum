@@ -1,0 +1,71 @@
+<section class="controls">
+  <input
+    class="controls__search"
+    type="search"
+    placeholder="なまえ・ばんごうで検索(例: ピカチュウ / pika / 25)"
+    [formControl]="searchControl"
+  />
+
+  <div class="controls__chips">
+    @for (t of types; track t) {
+      <button
+        type="button"
+        class="chip"
+        [class.chip--on]="(selectedType$ | async) === t"
+        [class.chip--dim]="(selectedType$ | async) !== null && (selectedType$ | async) !== t"
+        (click)="selectType(t)"
+      >
+        <app-type-badge [type]="t" size="md" />
+      </button>
+    }
+    <button
+      type="button"
+      class="chip chip--fav"
+      [class.chip--fav-on]="favOnly$ | async"
+      (click)="toggleFavOnly()"
+    >
+      ★ お気に入りのみ
+    </button>
+  </div>
+</section>
+
+<p class="meta">{{ total$ | async }} 匹が見つかりました</p>
+
+@if (favorites$ | async; as favs) {
+  @if (pokemons$ | async; as pokemons) {
+    @if (pokemons.length === 0) {
+      <div class="empty">
+        <p class="empty__face">(・・?</p>
+        <p>条件に合うポケモンが見つかりませんでした</p>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (p of pokemons; track p.id) {
+          <a class="grid__cell" [routerLink]="['/pokemon', p.id]">
+            <app-pokemon-card
+              [pokemon]="p"
+              [favorite]="favs.has(p.id)"
+              (favoriteToggle)="toggleFavorite($event)"
+            />
+          </a>
+        }
+      </div>
+    }
+  } @else {
+    <div class="grid" aria-hidden="true">
+      @for (s of skeletons; track $index) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  }
+}
+
+@if (pageCount$ | async; as pageCount) {
+  @if (pageCount > 1) {
+    <nav class="pager" aria-label="ページ送り">
+      <button type="button" (click)="goPage(-1, pageCount)" [disabled]="(page$ | async) === 0">← 前へ</button>
+      <span>{{ ((page$ | async) ?? 0) + 1 }} / {{ pageCount }}</span>
+      <button type="button" (click)="goPage(1, pageCount)" [disabled]="((page$ | async) ?? 0) >= pageCount - 1">次へ →</button>
+    </nav>
+  }
+}

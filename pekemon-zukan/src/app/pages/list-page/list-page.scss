@@ -1,0 +1,128 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  &__search {
+    width: 100%;
+    padding: 0.7rem 1.1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: border-color 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+}
+
+.chip {
+  border: 0;
+  background: none;
+  padding: 0.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+
+  &:hover { transform: translateY(-1px); }
+  &--dim { opacity: 0.35; }
+  &--on { box-shadow: 0 0 0 2.5px var(--accent-soft); }
+
+  &--fav {
+    padding: 0.25em 1em;
+    margin-left: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-sub);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+
+    &-on {
+      color: #7a5b00;
+      background: #ffedad;
+      border-color: #f6b500;
+    }
+  }
+}
+
+.meta {
+  margin: 1rem 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.9rem;
+
+  &__cell {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.skeleton {
+  height: 250px;
+  border-radius: 1.1rem;
+  background: linear-gradient(100deg, var(--track) 40%, var(--surface) 50%, var(--track) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: 130% 0; }
+  to { background-position: -70% 0; }
+}
+
+.empty {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--text-sub);
+
+  &__face {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 1.6rem 0 0.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  button {
+    padding: 0.5rem 1.3rem;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+
+    &:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}

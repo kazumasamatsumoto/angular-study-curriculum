@@ -64,6 +64,7 @@ Week 0 で見せたゴール(`dist/` と Network タブ)に Week 4 で戻って�
 | Week 3 | https://zukan-week3-live.vercel.app | ルーティング・検索・お気に入り(詳細 URL 直リロードが 404 にならないのはフォールバック設定済みのため → Week 4 Day 3) |
 | Week 4 | https://zukan-week4-ngmodule.vercel.app / https://zukan-week4-signal.vercel.app | 現場様式と最新様式(見た目は同じ、Network タブの polyfills の有無を比較) |
 | Week 5 | https://zukan-week5-mini-storefront.vercel.app | CMS 駆動レンダリング(/cms/homepage.json が画面構成を決めている)・カートの遅延 chunk |
+| **完成版** | https://pekemon-zukan.vercel.app | カリキュラム修了後の到達点([pekemon-zukan/](./pekemon-zukan/)): 全151匹・検索・タイプフィルタ・お気に入り永続化・進化チェーン・SSR |
 
 リポジトリ: https://github.com/kazumasamatsumoto/angular-study-curriculum
 
@@ -81,7 +82,8 @@ angular-study/
 ├── week2-rxjs-di/
 ├── week3-routing-forms/
 ├── week4-build/
-└── week5-storefront-bridge/
+├── week5-storefront-bridge/
+└── pekemon-zukan/             ← 完成版アプリ(全機能入り・SSR対応。修了後の到達点)
 ```
 
 ---

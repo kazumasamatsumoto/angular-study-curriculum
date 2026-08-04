@@ -1,0 +1,10 @@
+<div>
+  @if (data().title) {
+    <h2 class="mb-3 text-lg font-bold">{{ data().title }}</h2>
+  }
+  <div class="flex flex-wrap gap-3">
+    @for (id of productIds(); track id) {
+      <app-product-tile [productId]="id" />
+    }
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<main class="mx-auto max-w-5xl p-6">
+  <app-search-box (queryChange)="onQuery($event)" />
+
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <!-- タイプフィルタ: TypeBadge をカードとは別の文脈で使い回す -->
+    @if (types$ | async; as types) {
+      @for (t of types; track t) {
+        <button
+          type="button"
+          class="rounded-full transition"
+          [class.ring-2]="(selectedType$ | async) === t"
+          [class.ring-offset-1]="(selectedType$ | async) === t"
+          (click)="selectType(t)"
+        >
+          <app-type-badge [type]="t" />
+        </button>
+      }
+    }
+
+    <button
+      type="button"
+      class="ml-auto rounded-full border px-3 py-0.5 text-sm transition"
+      [class.bg-yellow-100]="favOnly$ | async"
+      [class.border-yellow-400]="favOnly$ | async"
+      (click)="toggleFavOnly()"
+    >
+      ⭐ お気に入りのみ
+    </button>
+  </div>
+
+  @if (favorites$ | async; as favs) {
+    @if (filtered$ | async; as pokemons) {
+      @if (pokemons.length === 0) {
+        <p class="mt-6 text-gray-500">見つかりませんでした</p>
+      }
+      <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        @for (p of pokemons; track p.id) {
+          <a [routerLink]="['/pokemon', p.id]" class="block">
+            <app-pokemon-card
+              [pokemon]="p"
+              [favorite]="favs.has(p.id)"
+              (favoriteToggle)="toggleFavorite($event)"
+            />
+          </a>
+        }
+      </div>
+    } @else {
+      <p class="mt-6 text-gray-500">読み込み中…</p>
+    }
+  }
+</main>

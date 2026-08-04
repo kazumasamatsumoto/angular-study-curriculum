@@ -1,0 +1,36 @@
+<main class="mx-auto max-w-2xl p-6">
+  <a routerLink="/" class="text-sm text-blue-500 hover:underline">← 一覧へ戻る</a>
+
+  @if (pokemon$ | async; as p) {
+    <div class="mt-4 flex items-center justify-between">
+      @if (p.id > 1) {
+        <a [routerLink]="['/pokemon', p.id - 1]" class="text-blue-500 hover:underline">← No.{{ p.id - 1 }}</a>
+      } @else {
+        <span></span>
+      }
+      <a [routerLink]="['/pokemon', p.id + 1]" class="text-blue-500 hover:underline">No.{{ p.id + 1 }} →</a>
+    </div>
+
+    @if (favorites$ | async; as favs) {
+      <div class="mt-4">
+        <app-pokemon-card
+          [pokemon]="p"
+          [favorite]="favs.has(p.id)"
+          (favoriteToggle)="toggleFavorite($event)"
+        />
+      </div>
+    }
+
+    <!-- 週末課題: 進化系へのリンク(再帰コンポーネント × 実データ)-->
+    <h2 class="mt-8 text-lg font-bold">進化</h2>
+    @if (evolution$ | async; as tree) {
+      <div class="mt-3 overflow-x-auto">
+        <app-evolution-tree [node]="tree" (select)="goTo($event)" />
+      </div>
+    } @else {
+      <p class="mt-3 text-sm text-gray-500">進化情報を読み込み中…</p>
+    }
+  } @else {
+    <p class="mt-6 text-red-500">このポケモンは見つかりませんでした(存在しない ID か、通信エラー)</p>
+  }
+</main>

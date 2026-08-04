@@ -1,0 +1,35 @@
+{
+  "pageId": "homepage",
+  "slots": [
+    {
+      "position": "TopBanner",
+      "components": [
+        {
+          "typeCode": "BannerComponent",
+          "data": { "text": "ポケモン図鑑ストア", "subText": "第1世代151匹そろってます" }
+        }
+      ]
+    },
+    {
+      "position": "BodyContent",
+      "components": [
+        {
+          "typeCode": "ProductCarouselComponent",
+          "data": { "title": "おすすめ", "productIds": [1, 4, 7, 25, 133, 143] }
+        },
+        {
+          "typeCode": "ParagraphComponent",
+          "data": { "text": "この並び順やコンポーネント構成は cms/homepage.json が決めています。JSON を書き換えて保存すると、コードを1行も触らずに画面の構成が変わります。" }
+        },
+        {
+          "typeCode": "ProductGridComponent",
+          "data": { "title": "でんせつのポケモン", "productIds": [144, 145, 146, 150, 151] }
+        },
+        {
+          "typeCode": "UnknownFutureComponent",
+          "data": { "note": "対応表に登録がない typeCode は黙って無視される(本物の storefront と同じ挙動)" }
+        }
+      ]
+    }
+  ]
+}

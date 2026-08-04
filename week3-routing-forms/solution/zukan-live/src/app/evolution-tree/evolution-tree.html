@@ -1,0 +1,21 @@
+<div class="flex items-center gap-2">
+  <!-- このノード自身 -->
+  <button
+    type="button"
+    class="flex w-24 shrink-0 flex-col items-center rounded-lg border border-gray-200 bg-white p-2 transition hover:border-blue-400"
+    (click)="select.emit(node().id)"
+  >
+    <img [src]="imageUrl()" [alt]="node().name" class="h-16 w-16 object-contain" loading="lazy" />
+    <span class="text-xs font-bold">{{ node().name }}</span>
+  </button>
+
+  <!-- 進化先: 部品が自分自身を含む。子の select はそのまま上へ中継する -->
+  @if (node().evolvesTo.length > 0) {
+    <span class="text-gray-400">→</span>
+    <div class="flex flex-col gap-2">
+      @for (child of node().evolvesTo; track child.id) {
+        <app-evolution-tree [node]="child" (select)="select.emit($event)" />
+      }
+    </div>
+  }
+</div>

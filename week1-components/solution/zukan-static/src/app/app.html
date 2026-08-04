@@ -1,0 +1,37 @@
+<main class="mx-auto max-w-5xl p-6">
+  <h1 class="text-2xl font-bold">ポケモン図鑑(Week 1: 静的データ版)</h1>
+
+  <!-- タイプフィルタ: TypeBadge を「一覧カード」とは別の文脈で使い回す -->
+  <div class="mt-4 flex flex-wrap gap-2">
+    @for (t of allTypes; track t) {
+      <button
+        type="button"
+        class="rounded-full transition"
+        [class.ring-2]="selectedType() === t"
+        [class.ring-offset-1]="selectedType() === t"
+        [class.opacity-40]="selectedType() !== null && selectedType() !== t"
+        (click)="selectType(t)"
+      >
+        <app-type-badge [type]="t" />
+      </button>
+    }
+  </div>
+
+  <!-- カードを1つ作って、20枚並べる -->
+  <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+    @for (p of filtered(); track p.id) {
+      <app-pokemon-card
+        [pokemon]="p"
+        [favorite]="favoriteIds().has(p.id)"
+        (favoriteToggle)="toggleFavorite($event)"
+      />
+    }
+  </div>
+
+  <!-- 再帰コンポーネント: 一直線と分岐 -->
+  <h2 class="mt-10 text-xl font-bold">進化ツリー(再帰コンポーネント)</h2>
+  <div class="mt-4 space-y-6 overflow-x-auto">
+    <app-evolution-tree [node]="charmanderLine" />
+    <app-evolution-tree [node]="eeveeLine" />
+  </div>
+</main>

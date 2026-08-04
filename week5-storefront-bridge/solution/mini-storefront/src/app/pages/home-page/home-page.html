@@ -1,0 +1,9 @@
+@if (page$ | async; as page) {
+  <div class="space-y-8">
+    @for (slot of page.slots; track slot.position) {
+      <app-cms-slot [slot]="slot" />
+    }
+  </div>
+} @else {
+  <p class="text-gray-500">ページ構成を読み込み中…</p>
+}

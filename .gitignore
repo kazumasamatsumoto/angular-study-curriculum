@@ -1,0 +1,17 @@
+# dependencies / build outputs
+node_modules/
+dist/
+.angular/
+
+# vercel
+.vercel/
+
+# OS / editor
+.DS_Store
+*.log
+
+# 教材とは無関係の個人練習プロジェクト(各自の git 管理下にあるため除外)
+/dentaku/
+/my-app/
+/page-routing/
+/pekemon-zukan/

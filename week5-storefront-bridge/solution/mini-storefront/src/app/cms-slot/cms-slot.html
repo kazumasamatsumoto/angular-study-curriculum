@@ -1,0 +1,5 @@
+<section [attr.data-slot-position]="slot().position" class="space-y-6">
+  @for (c of slot().components; track $index) {
+    <ng-container *ngComponentOutlet="resolve(c.typeCode); inputs: { data: c.data }" />
+  }
+</section>

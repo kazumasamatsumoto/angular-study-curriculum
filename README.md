@@ -1,0 +1,98 @@
+# Angular 習得カリキュラム — ポケモン図鑑を作りながら学ぶ
+
+**最終ゴール:** SAP Commerce Cloud, composable storefront(Spartacus)の開発に参加できる状態
+**そのための土台:** 素の Angular アプリを自力で設計・実装・ビルド・デプロイできる状態
+
+設計方針の議論の記録は [idea.md](./idea.md) にある。本 README はその方針を実行に落としたカリキュラム本体の地図。
+
+---
+
+## Day 1 に覚える、たった1つのこと
+
+> **すべてのウェブサイトは HTML と CSS と JS でできている。**
+> **そして JS が触るのは、HTML から作られた DOM というツリーである。**
+
+フロントエンドに魔法はない。この教材で何を書いても、最後は必ずこの3つに変換されてブラウザに届く。詰まったら常にこの問いに立ち返る:
+
+> **「今書いているこれは、最終的に HTML・CSS・JS のどれになりますか」**
+
+---
+
+## 前提環境
+
+| ツール | バージョン | 確認コマンド |
+|---|---|---|
+| Node.js | v20.19 以上(v24 推奨) | `node -v` |
+| npm | v10 以上 | `npm -v` |
+| エディタ | VS Code + Angular Language Service 拡張 | — |
+
+**Angular CLI はグローバルインストールしない。** プロジェクト作成は常に**バージョンを固定した npx** で行う:
+
+```bash
+npx @angular/cli@21 new <プロジェクト名> ...
+```
+
+理由: グローバルの `ng` はマシンごとにバージョンがずれ、研修で「人によって生成物が違う」事故を起こす。`npx @angular/cli@21` なら誰がいつ実行しても v21 系でスキャフォールドされる(Week 4 では意図的に `@22` を使い、バージョンの使い分けも練習する)。
+
+プロジェクト作成後の `ng generate` / `ng serve` / `ng build` は、プロジェクト内で `npm run ng -- <コマンド>` か `npx ng <コマンド>` で実行する(`node_modules` 内のローカル CLI が使われるためバージョンは常に正しい)。以降の教材では簡潔に `npx ng ...` と表記する。
+
+---
+
+## カリキュラム全体像 — 7つのプロジェクトを CLI で作る
+
+各週のディレクトリに詳細ガイド(README.md)がある。プロジェクトはすべて**学習者自身が CLI で作る**。`npx @angular/cli@21 new` を何度も打つこと自体が練習になる。
+
+| 週 | テーマ | 作るプロジェクト | 主な CLI 操作 |
+|---|---|---|---|
+| [Week 0](./week0-map/) | 地図を渡す | ① `zukan-vanilla` — 素の HTML/CSS/JS | `npm init` / `npm install` / `npx esbuild` |
+| [Week 1](./week1-components/) | 組み合わせる①: 部品 | ② `zukan-static` — 静的データの図鑑 | `npx @angular/cli@21 new` / `npx ng generate component` / `npx ng serve` |
+| [Week 2](./week2-rxjs-di/) | 組み合わせる②: 非同期と依存 | ③ `rxjs-dojo` — RxJS 素振り場<br>④ `zukan-live` — PokeAPI 接続版 | `npm init` + `tsx` / `npx @angular/cli@21 new`(2回目) / `npx ng generate service` |
+| [Week 3](./week3-routing-forms/) | 組み合わせる③: 画面と入力 | ④ `zukan-live` に継続追加 | `npx ng generate` 各種 / ルーティング設定 |
+| [Week 4](./week4-build/) | 畳まれる | ⑤ `zukan-ngmodule` — 現場様式移植<br>⑥ `zukan-signal` — 最新様式移植 | `npx ng build` / `npx @angular/cli@21 new --no-standalone` / `npx @angular/cli@22 new` |
+| [Week 5](./week5-storefront-bridge/) | Storefront への橋 | ⑦ `mini-storefront` — CMS 駆動レンダリングの模倣 | `npx @angular/cli@21 new --no-standalone` / 遅延 feature module |
+
+Week 0 で見せたゴール(`dist/` と Network タブ)に Week 4 で戻ってくる構造。Week 5 は Angular 一般から SAP composable storefront 固有の世界への接続路。
+
+## リポジトリ構成
+
+```
+angular-study/
+├── README.md                  ← この地図
+├── idea.md                    ← 設計方針の議論記録
+├── assets/
+│   └── pokemon-gen1-ja.json   ← 第1世代151匹の日本語名(全プロジェクトで同梱利用)
+├── week0-map/                 ← 各週の教材ガイド。プロジェクトはこの中に作る
+│   └── (solution/ がある週は講師用リファレンス実装。受講者は自力で作ってから見ること)
+├── week1-components/
+├── week2-rxjs-di/
+├── week3-routing-forms/
+├── week4-build/
+└── week5-storefront-bridge/
+```
+
+---
+
+## 進め方のルール
+
+1. **コードは必ず自分の手で打つ。** コピペで動いたものは詰まったとき助けてくれない。
+2. **各週末の「自分で1機能追加」課題は飛ばさない。** なぞるだけでは定着しない(答えは教材に書いていない)。
+3. **詰まったら合言葉に戻る。** 「これは最終的に HTML・CSS・JS のどれになるか」。答えられない概念が出てきたら、それが今週の学習対象。
+4. **エラーは読む。** Angular のエラーメッセージは長いが、最初の3行とファイルパスだけ読めばだいたい足りる。
+5. **PokeAPI には礼儀正しく。** キャッシュせずにループでリクエストを投げない(Week 2 で `shareReplay` を学ぶ理由でもある)。
+
+## なぜ「現場様式」と「標準様式」の両方をやるのか
+
+SAP composable storefront のコードベースは **NgModule + RxJS** で書かれている。一方、いま `ng new` すると **standalone + zoneless** の世界が生まれる。この教材は:
+
+- **Week 1〜3 は standalone(標準様式)で作る。** 概念の見通しが圧倒的に良く、理解が速いため。
+- **Week 4 で NgModule(現場様式)に自分の手で移植する。** standalone を知った後なら「各コンポーネントの imports をモジュール単位に束ねただけ」と一発で腑に落ちる。逆順は挫折コース。
+- **Week 5 で storefront 固有のパターン(CMS 駆動、設定 DI、feature module の遅延読込)に接続する。**
+
+RxJS は逆に前倒しで厚くやる。storefront では `HttpClient` も状態管理(NgRx)も全部 Observable であり、毎日書くことになるため。
+
+## 技術検証メモ(2026-08-04 実施)
+
+- `ng new --no-standalone` は **CLI v21.1 で動作する**(`--standalone` boolean, default true)。Week 4・5 で使用。
+- `httpResource` は **@angular/common v21.2 時点で `@experimental`**(JSDoc 記載 `@experimental 19.2`)。安定版は v22。→ Week 4 の「最新様式」は v22 でスキャフォールドする。
+- **Angular v22 は Node `^22.22.3 || ^24.15.0 || >=26` を要求する**(検証済み 2026-08-04)。満たさない Node では `ng new` 自体が止まる。Volta 環境では `volta run --node 24.15.0 -- npx @angular/cli@22 new ...` + プロジェクトへの `volta pin` で回避(Week 4 参照)。
+- composable storefront のライブラリ(`@spartacus/*` の 2211 系)は**公開 npm では配布されていない**(公開 npm は 4.3.8 で停止)。SAP の RBSC(Repository Based Shipment Channel)経由で、S-user アカウントが必要。→ Week 5 は「S-user なしでもパターンを学べる模倣演習」を主軸にし、実セットアップ手順は付録とした。

@@ -1,0 +1,5 @@
+<div class="w-36 shrink-0 rounded-xl border border-gray-200 bg-white p-3 text-center shadow-sm">
+  <img [src]="product().imageUrl" [alt]="product().name" class="mx-auto h-20 w-20 object-contain" loading="lazy" />
+  <p class="mt-1 truncate text-sm font-bold">{{ product().name }}</p>
+  <p class="text-sm text-gray-500">{{ price() }}</p>
+</div>

@@ -53,6 +53,20 @@ npx @angular/cli@21 new <プロジェクト名> ...
 
 Week 0 で見せたゴール(`dist/` と Network タブ)に Week 4 で戻ってくる構造。Week 5 は Angular 一般から SAP composable storefront 固有の世界への接続路。
 
+## 完成形デモ(Vercel)
+
+各週の講師用リファレンス実装のデプロイ。Week 0 Day 1 の「サイトの解剖」は、この URL に対して DevTools でそのまま実施できる。
+
+| 週 | デモ URL | 見どころ |
+|---|---|---|
+| Week 1 | https://zukan-week1-static.vercel.app | 静的データ・再帰進化ツリー |
+| Week 2 | https://zukan-week2-live.vercel.app | PokeAPI 接続・catchError デモ |
+| Week 3 | https://zukan-week3-live.vercel.app | ルーティング・検索・お気に入り(詳細 URL 直リロードが 404 にならないのはフォールバック設定済みのため → Week 4 Day 3) |
+| Week 4 | https://zukan-week4-ngmodule.vercel.app / https://zukan-week4-signal.vercel.app | 現場様式と最新様式(見た目は同じ、Network タブの polyfills の有無を比較) |
+| Week 5 | https://zukan-week5-mini-storefront.vercel.app | CMS 駆動レンダリング(/cms/homepage.json が画面構成を決めている)・カートの遅延 chunk |
+
+リポジトリ: https://github.com/kazumasamatsumoto/angular-study-curriculum
+
 ## リポジトリ構成
 
 ```

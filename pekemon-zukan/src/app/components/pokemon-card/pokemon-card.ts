@@ -14,7 +14,7 @@ export class PokemonCard {
   favoriteToggle = output<number>();
 
   imageUrl = computed(() => artworkUrl(this.pokemon().id));
-  paddedId = computed(() => String(this.pokemon().id).padStart(3, '0'));
+  paddedId = computed(() => String(this.pokemon().id).padStart(4, '0'));
 
   /** 第1タイプの色を薄く敷いたカード背景 */
   bg = computed(() => {

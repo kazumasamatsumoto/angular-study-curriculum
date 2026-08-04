@@ -3,7 +3,7 @@ import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, filter, map, of, startWith, switchMap } from 'rxjs';
-import { GEN1_COUNT, Pokemon, artworkUrl, typeColor } from '../../models/pokemon';
+import { MAX_ID, Pokemon, artworkUrl, typeColor } from '../../models/pokemon';
 import { PokemonApi } from '../../services/pokemon-api';
 import { FavoritesStore } from '../../services/favorites-store';
 import { TypeBadge } from '../../components/type-badge/type-badge';
@@ -27,7 +27,7 @@ export class DetailPage {
   private api = inject(PokemonApi);
   private favStore = inject(FavoritesStore);
 
-  readonly maxId = GEN1_COUNT;
+  readonly maxId = MAX_ID;
 
   private id$ = this.route.paramMap.pipe(
     map(params => Number(params.get('id'))),
@@ -65,7 +65,7 @@ export class DetailPage {
   }
 
   padded(id: number): string {
-    return String(id).padStart(3, '0');
+    return String(id).padStart(4, '0');
   }
 
   heroBg(types: string[]): string {

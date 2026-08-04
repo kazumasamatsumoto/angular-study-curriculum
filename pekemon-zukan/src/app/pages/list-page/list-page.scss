@@ -24,6 +24,33 @@
     flex-wrap: wrap;
     gap: 0.35rem;
   }
+
+  &__gens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+}
+
+.gen {
+  padding: 0.25em 0.9em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--text-sub);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.12s ease;
+
+  &:hover { border-color: var(--accent); }
+
+  &--on {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
 }
 
 .chip {

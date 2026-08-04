@@ -6,6 +6,19 @@
     [formControl]="searchControl"
   />
 
+  <div class="controls__gens">
+    @for (g of generations; track g.gen) {
+      <button
+        type="button"
+        class="gen"
+        [class.gen--on]="(selectedGen$ | async)?.gen === g.gen"
+        (click)="selectGen(g)"
+      >
+        {{ g.label }}
+      </button>
+    }
+  </div>
+
   <div class="controls__chips">
     @for (t of types; track t) {
       <button

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, shareReplay, switchMap } from 'rxjs';
-import { EvolutionNode, Pokemon, SpeciesInfo, nameJa } from '../models/pokemon';
+import { EvolutionNode, MAX_ID, Pokemon, SpeciesInfo, nameJa } from '../models/pokemon';
 
 const BASE_URL = 'https://pokeapi.co/api/v2';
 
@@ -72,13 +72,13 @@ export class PokemonApi {
     );
   }
 
-  /** タイプ別の図鑑番号一覧(第1世代のみ) */
+  /** タイプ別の図鑑番号一覧(リージョンフォーム等の 10000 番台は除外) */
   getIdsByType(type: string): Observable<number[]> {
     return this.cached(this.typeCache, type, () =>
       this.http.get<ApiType>(`${BASE_URL}/type/${type}`).pipe(
         map(res => res.pokemon
           .map(p => idFromUrl(p.pokemon.url))
-          .filter(id => id >= 1 && id <= 151)
+          .filter(id => id >= 1 && id <= MAX_ID)
           .sort((a, b) => a - b),
         ),
       ),

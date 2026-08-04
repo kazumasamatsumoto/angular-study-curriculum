@@ -1,7 +1,27 @@
-import namesJson from '../../data/pokemon-gen1-ja.json';
+import namesJson from '../../data/pokemon-ja.json';
 
-export const GEN1_COUNT = 151;
-export const ALL_IDS: readonly number[] = Array.from({ length: GEN1_COUNT }, (_, i) => i + 1);
+/** 全国図鑑の最終番号(同梱データから導出) */
+export const MAX_ID = namesJson[namesJson.length - 1].id;
+export const ALL_IDS: readonly number[] = Array.from({ length: MAX_ID }, (_, i) => i + 1);
+
+export interface Generation {
+  gen: number;
+  label: string;
+  from: number;
+  to: number;
+}
+
+export const GENERATIONS: readonly Generation[] = [
+  { gen: 1, label: '第1世代', from: 1, to: 151 },
+  { gen: 2, label: '第2世代', from: 152, to: 251 },
+  { gen: 3, label: '第3世代', from: 252, to: 386 },
+  { gen: 4, label: '第4世代', from: 387, to: 493 },
+  { gen: 5, label: '第5世代', from: 494, to: 649 },
+  { gen: 6, label: '第6世代', from: 650, to: 721 },
+  { gen: 7, label: '第7世代', from: 722, to: 809 },
+  { gen: 8, label: '第8世代', from: 810, to: 905 },
+  { gen: 9, label: '第9世代', from: 906, to: 1025 },
+];
 
 export interface PokemonStats {
   hp: number;
@@ -61,10 +81,10 @@ export const TYPE_META: Record<string, TypeMeta> = {
   fairy:    { ja: 'フェアリー', color: '#e26fe2' },
 };
 
-/** 第1世代(現行データ)に1匹以上いるタイプ。あく のみ0匹なので除外 */
-export const GEN1_TYPES: readonly string[] = [
+/** 全18タイプ(フィルタチップの表示順) */
+export const ALL_TYPES: readonly string[] = [
   'normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison',
-  'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'steel', 'fairy',
+  'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
 ];
 
 export function typeJa(type: string): string {

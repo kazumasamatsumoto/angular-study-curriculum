@@ -11,8 +11,8 @@
 
 | # | 課題 | リポジトリ | 教材の形式 |
 |---|---|---|---|
-| 01 | アプリケーションを作成する | [angular-training-01-create](https://github.com/kazumasamatsumoto/angular-training-01-create) | ゼロから作る手順書+完成形 |
-| 02 | 設計する | [angular-training-02-design](https://github.com/kazumasamatsumoto/angular-training-02-design) | 完成品から設計を逆算→新機能を設計してから実装 |
+| 01 | アプリケーションを作成する | [angular-training-01-create](https://github.com/kazumasamatsumoto/angular-training-01-create) | ゼロから作る手順書+完成形([デモ](https://angular-training-01-create.vercel.app)) |
+| 02 | 設計する | [angular-training-02-design](https://github.com/kazumasamatsumoto/angular-training-02-design) | 完成品から設計を逆算→新機能を設計してから実装([デモ](https://angular-training-02-design.vercel.app)) |
 | 03 | 開発手順を身につける | [angular-training-03-workflow](https://github.com/kazumasamatsumoto/angular-training-03-workflow) | ブランチ→実装→確認→コミットのループを2周 |
 | 04 | テストを行う | [angular-training-04-testing](https://github.com/kazumasamatsumoto/angular-training-04-testing) | 純関数/HTTP/DOM の3種のテストを Vitest で書く |
 | 05 | デバッグを行う | [angular-training-05-debugging](https://github.com/kazumasamatsumoto/angular-training-05-debugging) | **バグ4つ仕込み済み**。DevTools 4タブで特定・修正 |

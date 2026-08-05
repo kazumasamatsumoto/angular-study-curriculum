@@ -3,6 +3,25 @@
 **最終ゴール:** SAP Commerce Cloud, composable storefront(Spartacus)の開発に参加できる状態
 **そのための土台:** 素の Angular アプリを自力で設計・実装・ビルド・デプロイできる状態
 
+---
+
+## 課題別トレーニング(8リポジトリ)
+
+実務スキルを課題単位で身につけるための独立リポジトリ群。各リポジトリの README が「ここにこれをコピペ → 保存 → ブラウザで確認」粒度の手順書になっている。上から順に進めることを推奨。
+
+| # | 課題 | リポジトリ | 教材の形式 |
+|---|---|---|---|
+| 01 | アプリケーションを作成する | [angular-training-01-create](https://github.com/kazumasamatsumoto/angular-training-01-create) | ゼロから作る手順書+完成形 |
+| 02 | 設計する | [angular-training-02-design](https://github.com/kazumasamatsumoto/angular-training-02-design) | 完成品から設計を逆算→新機能を設計してから実装 |
+| 03 | 開発手順を身につける | [angular-training-03-workflow](https://github.com/kazumasamatsumoto/angular-training-03-workflow) | ブランチ→実装→確認→コミットのループを2周 |
+| 04 | テストを行う | [angular-training-04-testing](https://github.com/kazumasamatsumoto/angular-training-04-testing) | 純関数/HTTP/DOM の3種のテストを Vitest で書く |
+| 05 | デバッグを行う | [angular-training-05-debugging](https://github.com/kazumasamatsumoto/angular-training-05-debugging) | **バグ4つ仕込み済み**。DevTools 4タブで特定・修正 |
+| 06 | パフォーマンスチューニング | [angular-training-06-performance](https://github.com/kazumasamatsumoto/angular-training-06-performance) | **わざと遅いアプリ**を計測→修正→再計測 |
+| 07 | 品質を上げる(リント/フォーマット) | [angular-training-07-quality](https://github.com/kazumasamatsumoto/angular-training-07-quality) | **汚いコード**に ESLint / Prettier を導入して直す |
+| 08 | PR を出す | [angular-training-08-pull-request](https://github.com/kazumasamatsumoto/angular-training-08-pull-request) | ブランチ→push→PR→レビュー対応→マージを完走 |
+
+以下の週次カリキュラム(Week 0〜5)は概念理解編として併用する。
+
 設計方針の議論の記録は [idea.md](./idea.md) にある。本 README はその方針を実行に落としたカリキュラム本体の地図。
 
 ---

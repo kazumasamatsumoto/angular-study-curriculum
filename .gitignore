@@ -14,3 +14,6 @@ dist/
 /dentaku/
 /my-app/
 /page-routing/
+
+# 課題別リポジトリの作業ディレクトリ(それぞれ独立した git リポジトリとして公開)
+/kadai/

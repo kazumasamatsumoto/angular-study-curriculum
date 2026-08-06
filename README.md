@@ -25,6 +25,7 @@
 | 06 | パフォーマンスチューニング | [angular-training-06-performance](https://github.com/kazumasamatsumoto/angular-training-06-performance) | **わざと遅いアプリ**を計測→修正→再計測 |
 | 07 | 品質を上げる(リント/フォーマット) | [angular-training-07-quality](https://github.com/kazumasamatsumoto/angular-training-07-quality) | **汚いコード**に ESLint / Prettier を導入して直す |
 | 08 | PR を出す | [angular-training-08-pull-request](https://github.com/kazumasamatsumoto/angular-training-08-pull-request) | ブランチ→push→PR→レビュー対応→マージを完走 |
+| 09 | 実装シナリオ演習(2日分) | [angular-training-09-scenarios](https://github.com/kazumasamatsumoto/angular-training-09-scenarios) | 実務風の要件6本を「分解→技術選定→実装順序」の型で解く。回答例は思考手順が主役。実装1〜4は `reference-implementation` ブランチで動作確認可 |
 
 以下の週次カリキュラム(Week 0〜5)は概念理解編として併用する。
 

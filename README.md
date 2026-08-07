@@ -14,6 +14,9 @@
 - **README.md** — 午前の手順書。「ここにこれをコピペ → 保存 → ブラウザで確認」粒度
 - **EXERCISES.md** — 午後の練習課題。手順書より自力度を上げた課題群(目安時間付き)
 - **ANSWERS.md** — 練習課題の回答例(別ページ。まず自力で30分粘ってから見る)
+- **`exercises-answers` ブランチ** — 回答例を実際に適用した動くソースコード(全リポジトリ・ビルド/テスト検証済み)
+
+回答版デモ(練習課題を全部やるとこうなる): [課題01](https://kadai01-answers.vercel.app) / [課題02](https://kadai02-answers.vercel.app) / [課題03](https://kadai03-answers.vercel.app) / [課題05](https://kadai05-answers.vercel.app) / [課題06](https://kadai06-answers.vercel.app) / [課題08](https://kadai08-answers.vercel.app) / [課題09参照実装](https://kadai09-reference.vercel.app)(04・07はテスト/リント結果が成果のためデモなし)
 
 | # | 課題 | リポジトリ | 教材の形式 |
 |---|---|---|---|
